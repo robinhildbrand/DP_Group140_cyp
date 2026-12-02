@@ -1,0 +1,23 @@
+# @package _global_
+# morgan_rdkit_lgbm with the classification hyperparameters selected on validation.
+model:
+  name: morgan_rdkit_lgbm_selected_classification
+  type: lightgbm
+  featurizers: [morgan, rdkit]
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+  feature_workers: 4
+  early_stopping_rounds: 200
+  params:
+    n_estimators: 5000
+    learning_rate: 0.01
+    num_leaves: 15
+    min_child_samples: 40
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.3
+    reg_lambda: 1.0
+    n_jobs: 4
+    class_weight: balanced
